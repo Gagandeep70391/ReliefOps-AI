@@ -1,23 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="720" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#183F47"/><stop offset="1" stop-color="#0E292F"/></linearGradient>
-    <linearGradient id="water" x1="108" y1="98" x2="593" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#45B5B0" stop-opacity=".74"/><stop offset="1" stop-color="#167A83" stop-opacity=".9"/></linearGradient>
-    <linearGradient id="land" x1="231" y1="4" x2="480" y2="343" gradientUnits="userSpaceOnUse"><stop stop-color="#D9EBCF"/><stop offset="1" stop-color="#A9D1B9"/></linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10"/></filter>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" stroke="#A6D8CE" stroke-opacity=".09"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="720" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#141c5c"/><stop offset=".55" stop-color="#0d1442"/><stop offset="1" stop-color="#0a2f45"/></linearGradient>
+    <linearGradient id="water" x1="108" y1="98" x2="593" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#6a7dff" stop-opacity=".78"/><stop offset="1" stop-color="#2a4fd6" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="land" x1="231" y1="4" x2="480" y2="343" gradientUnits="userSpaceOnUse"><stop stop-color="#3fe0bd"/><stop offset="1" stop-color="#1c8f9a"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12"/></filter>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" stroke="#B9B2FF" stroke-opacity=".1"/></pattern>
+    <style>
+      .glow{transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
+      .swell{animation:swell 8s ease-in-out infinite alternate}
+      .flow{animation:march 1.6s linear infinite}
+      .route{animation:march-route 2.2s linear infinite}
+      .ring{transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+      .ring.late{animation-delay:1.3s}
+      .ring.slow{animation-duration:3.4s;animation-delay:.6s}
+      .ring.slower{animation-duration:3.8s;animation-delay:1.6s}
+      .core{transform-box:fill-box;transform-origin:center;animation:throb 2.6s ease-in-out infinite}
+      .boat{transform-box:fill-box;transform-origin:50% 90%;animation:bob 3.4s ease-in-out infinite}
+      .hull-shadow{transform-box:fill-box;transform-origin:center;animation:shadow 3.4s ease-in-out infinite}
+      .drift{animation:drift 10s ease-in-out infinite alternate}
+      .wake{transform-box:fill-box;transform-origin:center;animation:wake 3.4s ease-out infinite}
+      .wake.b{animation-delay:1.7s}
+      .chip{animation:float 5s ease-in-out infinite}
+      .chip-dot{transform-box:fill-box;transform-origin:center;animation:throb 1.8s ease-in-out infinite}
+      .star{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+      .star.s2{animation-delay:.8s}.star.s3{animation-delay:1.6s}.star.s4{animation-delay:2.2s}
+      .label{animation:fade 1.2s ease-out both}
+      @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+      @keyframes swell{from{transform:translate(0,0)}to{transform:translate(-8px,4px)}}
+      @keyframes march{to{stroke-dashoffset:-34}}
+      @keyframes march-route{to{stroke-dashoffset:-24}}
+      @keyframes ring{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.6);opacity:0}}
+      @keyframes throb{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+      @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(2.5deg)}}
+      @keyframes shadow{0%,100%{transform:scale(1);opacity:.32}50%{transform:scale(.88);opacity:.2}}
+      @keyframes drift{from{translate:0 0}to{translate:26px -4px}}
+      @keyframes wake{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+      @keyframes float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+      @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+      @keyframes fade{from{opacity:0}to{opacity:1}}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
   </defs>
   <rect width="720" height="430" rx="30" fill="url(#bg)"/><rect width="720" height="430" rx="30" fill="url(#grid)"/>
-  <circle cx="510" cy="173" r="146" fill="#48C2A2" fill-opacity=".1" filter="url(#shadow)"/>
-  <path d="M-28 143c73-33 112-24 170 4 64 31 89 34 151 9 73-29 116-23 166 16 58 46 102 45 184 2 55-29 90-29 120-20v322H-28V143Z" fill="url(#water)"/>
-  <path d="M-17 177c74-34 111-24 169 4 64 31 90 34 151 9 74-29 116-23 166 16 58 46 101 45 184 2 56-29 90-29 120-20" stroke="#A5E5D5" stroke-opacity=".42" stroke-width="2" stroke-dasharray="7 10"/>
+  <circle class="glow" cx="510" cy="173" r="150" fill="#9381FF" fill-opacity=".22" filter="url(#shadow)"/>
+  <circle class="glow" cx="170" cy="330" r="110" fill="#2EE6C5" fill-opacity=".12" filter="url(#shadow)" style="animation-delay:-3s"/>
+  <g fill="#fff"><circle class="star" cx="430" cy="34" r="2"/><circle class="star s2" cx="196" cy="30" r="1.6"/><circle class="star s3" cx="92" cy="118" r="1.4"/><circle class="star s4" cx="660" cy="118" r="1.8"/><circle class="star s2" cx="500" cy="58" r="1.3"/></g>
+  <g class="swell">
+    <path d="M-28 143c73-33 112-24 170 4 64 31 89 34 151 9 73-29 116-23 166 16 58 46 102 45 184 2 55-29 90-29 120-20v322H-28V143Z" fill="url(#water)"/>
+    <path class="flow" d="M-17 177c74-34 111-24 169 4 64 31 90 34 151 9 74-29 116-23 166 16 58 46 101 45 184 2 56-29 90-29 120-20" stroke="#B5F7FF" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 10"/>
+  </g>
   <path d="M224-18c39 38 43 72 15 108-23 30-23 54 17 83 38 27 40 53 13 82-31 35-27 61 21 90 33 20 42 45 32 85h207c-15-48-7-77 29-105 43-34 48-70 15-108-31-36-29-62 11-95 36-30 42-61 17-94l-40-46H224Z" fill="url(#land)"/>
-  <path d="M259-10c29 40 31 68 6 101-28 37-25 63 18 94 36 26 37 48 10 79-35 40-28 74 20 104 27 17 34 38 24 64m221-424c23 39 17 69-21 101-42 35-45 63-12 101 30 34 25 66-17 99-37 29-42 57-17 88" stroke="#789F8C" stroke-opacity=".35" stroke-width="2"/>
-  <path d="M314 29h78M285 70h58m149 233h72m-320-28h45m213-225h58" stroke="#718E7D" stroke-opacity=".32" stroke-width="7" stroke-linecap="round"/>
-  <path d="M343 50 315 99l47 42-24 51 50 45-33 51 37 51" stroke="#FFFDF2" stroke-opacity=".74" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
-  <g transform="translate(423 182)"><circle r="34" fill="#E96C61" fill-opacity=".16"/><circle r="21" fill="#E96C61" fill-opacity=".22"/><circle r="11" fill="#F17769" stroke="#FFF4EA" stroke-width="4"/><path d="M0-4v9m-4-4h8" stroke="white" stroke-width="2" stroke-linecap="round"/></g>
-  <g transform="translate(521 98)"><circle r="20" fill="#F7C86D" fill-opacity=".18"/><circle r="8" fill="#F6C568" stroke="#FFF8E5" stroke-width="3"/></g>
-  <g transform="translate(290 280)"><circle r="19" fill="#68D3B0" fill-opacity=".2"/><circle r="8" fill="#6DD3B2" stroke="#E4FFF3" stroke-width="3"/></g>
-  <g transform="translate(138 287) rotate(-8)"><ellipse cx="4" cy="13" rx="51" ry="14" fill="#0A3238" fill-opacity=".32"/><path d="M-46-2h83l-10 24c-2 5-7 8-13 8H-24c-6 0-11-3-14-8L-46-2Z" fill="#F8F6E9"/><path d="M-34 1h56l-8 18h-39L-34 1Z" fill="#E5A85F"/><path d="M-13-13h20v12h-20z" fill="#F8F6E9"/><path d="M-10-9h14v7h-14z" fill="#84CBC1"/><path d="M42-10v33" stroke="#E8F7F2" stroke-width="3" stroke-linecap="round"/></g>
-  <g fill="#E9F5EF" fill-opacity=".9" font-family="Inter,Segoe UI,sans-serif"><text x="36" y="46" font-size="11" font-weight="700" letter-spacing="2.4">RELIEFGRID</text><text x="36" y="68" font-size="10" fill-opacity=".62" letter-spacing="1.2">FIELD OPERATIONS ILLUSTRATION</text></g>
-  <g transform="translate(558 329)"><rect width="126" height="56" rx="14" fill="#F6FBF7" fill-opacity=".11" stroke="#D8F3E8" stroke-opacity=".18"/><circle cx="20" cy="20" r="5" fill="#7BE1B7"/><text x="34" y="23" fill="#EDF8F2" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700">COORDINATED</text><text x="16" y="42" fill="#C4E6DB" fill-opacity=".7" font-family="Inter,Segoe UI,sans-serif" font-size="9">Illustrative scene · not live data</text></g>
+  <path d="M259-10c29 40 31 68 6 101-28 37-25 63 18 94 36 26 37 48 10 79-35 40-28 74 20 104 27 17 34 38 24 64m221-424c23 39 17 69-21 101-42 35-45 63-12 101 30 34 25 66-17 99-37 29-42 57-17 88" stroke="#0F5F6C" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M314 29h78M285 70h58m149 233h72m-320-28h45m213-225h58" stroke="#0F5F6C" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>
+  <path class="route" d="M343 50 315 99l47 42-24 51 50 45-33 51 37 51" stroke="#FFFDF2" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
+  <g transform="translate(423 182)"><circle class="ring" r="34" fill="#FF6B7D" fill-opacity=".28"/><circle class="ring late" r="34" fill="#FF6B7D" fill-opacity=".28"/><circle r="21" fill="#FF6B7D" fill-opacity=".28"/><circle class="core" r="11" fill="#FF6B7D" stroke="#FFF1F3" stroke-width="4"/><path d="M0-4v9m-4-4h8" stroke="white" stroke-width="2" stroke-linecap="round"/></g>
+  <g transform="translate(521 98)"><circle class="ring slow" r="20" fill="#FFB84D" fill-opacity=".3"/><circle class="core" r="8" fill="#FFB84D" stroke="#FFF8E5" stroke-width="3" style="animation-delay:.5s"/></g>
+  <g transform="translate(290 280)"><circle class="ring slower" r="19" fill="#2EE6C5" fill-opacity=".3"/><circle class="core" r="8" fill="#2EE6C5" stroke="#E4FFF3" stroke-width="3" style="animation-delay:1s"/></g>
+  <g class="drift"><g transform="translate(138 287) rotate(-8)">
+    <ellipse class="wake" cx="4" cy="22" rx="58" ry="10" stroke="#C9F8FF" stroke-opacity=".6" stroke-width="1.5"/><ellipse class="wake b" cx="4" cy="22" rx="58" ry="10" stroke="#C9F8FF" stroke-opacity=".6" stroke-width="1.5"/>
+    <ellipse class="hull-shadow" cx="4" cy="13" rx="51" ry="14" fill="#050A18" fill-opacity=".4"/>
+    <g class="boat"><path d="M-46-2h83l-10 24c-2 5-7 8-13 8H-24c-6 0-11-3-14-8L-46-2Z" fill="#F8F6E9"/><path d="M-34 1h56l-8 18h-39L-34 1Z" fill="#FF9F5A"/><path d="M-13-13h20v12h-20z" fill="#F8F6E9"/><path d="M-10-9h14v7h-14z" fill="#8FE9FF"/><path d="M42-10v33" stroke="#E8F7F2" stroke-width="3" stroke-linecap="round"/></g>
+  </g></g>
+  <g class="label" fill="#E9F0FF" fill-opacity=".92" font-family="Figtree,Inter,Segoe UI,sans-serif"><text x="36" y="46" font-size="11" font-weight="700" letter-spacing="2.4">RELIEFGRID</text><text x="36" y="68" font-size="10" fill-opacity=".62" letter-spacing="1.2">FIELD OPERATIONS ILLUSTRATION</text></g>
+  <g class="chip"><g transform="translate(548 22)"><rect width="126" height="56" rx="14" fill="#E9EEFF" fill-opacity=".12" stroke="#C9D2FF" stroke-opacity=".3"/><circle class="chip-dot" cx="20" cy="20" r="5" fill="#2EE6C5"/><text x="34" y="23" fill="#EDF2FF" font-family="Figtree,Inter,Segoe UI,sans-serif" font-size="10" font-weight="700">COORDINATED</text><text x="16" y="42" fill="#C9D2FF" fill-opacity=".72" font-family="Figtree,Inter,Segoe UI,sans-serif" font-size="9">Illustrative scene · not live data</text></g></g>
 </svg>
