@@ -1,0 +1,44 @@
+[
+  {
+    "case_id": "DUP-001",
+    "description": "Near-identical rooftop rescue reports from different senders",
+    "report_a": "Family of five stranded on a rooftop, Ward 12.",
+    "report_b": "Family of five stranded on a rooftop in Ward 12.",
+    "expected_rule_candidate": true,
+    "expected_coordinator_action": "Review Nexus assessment; confirm only if both reports refer to the same family/event"
+  },
+  {
+    "case_id": "DUP-002",
+    "description": "Same ward and rescue category, wording differs",
+    "report_a": "Family trapped on rooftop after flood",
+    "report_b": "Residents stranded on roof during flooding",
+    "normalized_a": {"location": {"ward": "Ward 12"}, "incident_type": "rescue"},
+    "normalized_b": {"location": {"ward": "Ward 12"}, "incident_type": "rescue"},
+    "expected_rule_candidate": true,
+    "expected_coordinator_action": "Review Nexus assessment; do not auto-confirm"
+  },
+  {
+    "case_id": "DUP-003",
+    "description": "Same disaster type but different locations and incidents",
+    "report_a": "Floodwater blocks Main Street near the market.",
+    "report_b": "Floodwater enters a farm shed outside the village.",
+    "expected_rule_candidate": false,
+    "expected_coordinator_action": "Keep separate"
+  },
+  {
+    "case_id": "DUP-004",
+    "description": "Missing report text",
+    "report_a": null,
+    "report_b": "Family trapped in house.",
+    "expected_rule_candidate": false,
+    "expected_coordinator_action": "No duplicate assessment until source text is available"
+  },
+  {
+    "case_id": "DUP-005",
+    "description": "Potential same ward and incident type but different affected household",
+    "report_a": "Family stranded on a rooftop, Ward 12.",
+    "report_b": "A different family needs rescue in Ward 12.",
+    "expected_rule_candidate": "Depends on rule evidence",
+    "expected_coordinator_action": "Nexus should distinguish different households; coordinator decides"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-11-14T13:08:52.770649+00:00",
+  "scenario": "40 synthetic reports received across a three-hour window",
+  "nexus_called": false,
+  "duplicate_assessment": "deterministic fixture oracle; not Nexus model quality",
+  "coordinator_decisions": "synthetic confirmations through the actual duplicate decision service",
+  "report_count": 40,
+  "simulated_window_seconds": 10740.0,
+  "local_replay_runtime_seconds": 0.2481,
+  "candidate_comparisons": 4,
+  "new_duplicate_reviews": 4,
+  "confirmed_duplicate_pair_count": 3,
+  "canonical_incident_group_sizes": [
+    3
+  ],
+  "checks": {
+    "exactly_40_reports_ingested": true,
+    "all_reports_within_3_hour_window": true,
+    "three_rooftop_source_reports_preserved": true,
+    "shared_rooftop_reports_coordinator_confirmed": true,
+    "pairwise_duplicate_reviews_confirmed": true,
+    "all_reports_retain_p0_life_threat": true
+  },
+  "passed": true,
+  "limitations": [
+    "All inputs and normalized fields are synthetic and pre-populated; Nexus extraction is not part of this replay.",
+    "Duplicate LLM assessments use a known-label test oracle; precision/recall for Nexus are not measured.",
+    "The run is sequential on in-memory SQLite; it is not a throughput benchmark or MySQL concurrency test."
+  ]
+}

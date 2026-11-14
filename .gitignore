@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
+.venv/
+venv/
+**/.venv*/
+**/venv*/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Uploads and local runtime data
+backend/uploads/
+backend/storage/
+
+# Frontend build output and installed dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# Local evaluation, server logs, generated exports and scratch output
+**/__pycache__/
+**/.pytest_cache/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+work/
+outputs/

@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-11-14T13:11:03.655028+00:00",
+  "test": "disposable MySQL migration and concurrent resource claim",
+  "nexus_called": false,
+  "database_dialect": "mysql",
+  "schema_prefix_validated": true,
+  "fresh_alembic_schema": true,
+  "concurrent_approvals": 2,
+  "successful_claims": 1,
+  "rejected_stale_claims": 1,
+  "open_assignments_for_resource": 1,
+  "double_assignment_invariant_passed": true,
+  "migration_downgrade_passed": true,
+  "limitations": [
+    "One isolated schema and one two-approval race; this is not a production load or stress test."
+  ]
+}

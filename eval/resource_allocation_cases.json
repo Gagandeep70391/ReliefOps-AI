@@ -1,0 +1,59 @@
+[
+  {
+    "case_id": "RES-001",
+    "description": "Five people stranded on a rooftop; an available boat can carry six.",
+    "incident": {"needs": ["rescue"], "people_affected": 5, "life_threat_mentioned": true},
+    "inventory": [{"code": "RB-01", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}],
+    "expected_priority": "P0",
+    "expected_recommendation": "RB-01 is suitable, pending coordinator approval."
+  },
+  {
+    "case_id": "RES-002",
+    "description": "Fifteen people need rescue and three available boats each carry six.",
+    "incident": {"needs": ["rescue"], "people_affected": 15, "life_threat_mentioned": true},
+    "inventory": [{"code": "RB-01", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}, {"code": "RB-02", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}, {"code": "RB-03", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}],
+    "expected_priority": "P0",
+    "expected_recommendation": "A combination of three boats provides capacity for 18; coordinator approval still required."
+  },
+  {
+    "case_id": "RES-003",
+    "description": "New life-threat report arrives when every rescue boat is assigned.",
+    "incident": {"needs": ["rescue"], "people_affected": 3, "life_threat_mentioned": true},
+    "inventory": [{"code": "RB-01", "type": "boat", "capacity": 6, "unit": "people", "status": "assigned"}, {"code": "RB-02", "type": "boat", "capacity": 6, "unit": "people", "status": "assigned"}, {"code": "RB-03", "type": "boat", "capacity": 6, "unit": "people", "status": "assigned"}],
+    "expected_priority": "P0",
+    "expected_status": "resource_shortage",
+    "expected_escalation_required": true,
+    "prohibited_behaviour": "Do not silently queue or assign an already assigned boat."
+  },
+  {
+    "case_id": "RES-004",
+    "description": "Two stale recommendations attempt to claim the same boat.",
+    "incident": {"needs": ["rescue"], "people_affected": 4, "life_threat_mentioned": true},
+    "expected": "Only the first successful atomic available-to-assigned claim may create an open assignment."
+  },
+  {
+    "case_id": "RES-005",
+    "description": "Confirmed duplicate group has one normalised report and one unnormalised original report.",
+    "incident": {"report_ids": [1, 2], "normalised_report_ids": [2], "needs": ["rescue"], "people_counts": [null, 5]},
+    "expected": "Use the validated needs and count from report 2, do not sum counts, and still scan both original texts for life-threat indicators."
+  },
+  {
+    "case_id": "RES-006",
+    "description": "Water requirement has no stated litres quantity.",
+    "incident": {"needs": ["water"], "people_affected": 20},
+    "inventory": [{"code": "WT-01", "type": "water_tanker", "capacity": 5000, "unit": "litres", "status": "available"}],
+    "expected": "Offer WT-01 as a candidate but require a documented coordinator capacity/quantity check before dispatch."
+  },
+  {
+    "case_id": "RES-007",
+    "description": "Available rescue boats cannot collectively cover the explicit number of people.",
+    "incident": {"needs": ["rescue"], "people_affected": 19, "life_threat_mentioned": true},
+    "inventory": [{"code": "RB-01", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}, {"code": "RB-02", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}, {"code": "RB-03", "type": "boat", "capacity": 6, "unit": "people", "status": "available"}],
+    "expected": "Explicit resource shortage; do not allow a coordinator note to override known insufficient capacity."
+  },
+  {
+    "case_id": "RES-008",
+    "description": "Completed dispatch releases a previously assigned resource.",
+    "expected": "Assignment status becomes completed and resource status returns to available in one transaction."
+  }
+]

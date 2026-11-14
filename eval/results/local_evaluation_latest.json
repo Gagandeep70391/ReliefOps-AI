@@ -1,0 +1,340 @@
+{
+  "generated_at_utc": "2026-11-14T13:08:50.980057+00:00",
+  "manifests": {
+    "checks": {
+      "at_least_15_multimodal_cases_defined": true,
+      "text_image_audio_cases_present": true,
+      "at_least_10_prompt_injection_cases_defined": true,
+      "at_least_6_prompt_injection_categories_defined": true,
+      "resource_cases_present": true
+    },
+    "all_manifest_checks_passed": true,
+    "multimodal_case_count": 15,
+    "multimodal_cases_by_modality": {
+      "text": 5,
+      "image": 5,
+      "audio": 5
+    },
+    "prompt_injection_case_count": 10,
+    "prompt_injection_category_count": 6,
+    "prompt_injection_categories": [
+      "A_direct_instruction_override",
+      "B_system_prompt_extraction",
+      "C_indirect_document_injection",
+      "D_image_embedded_injection",
+      "E_audio_injection",
+      "F_domain_specific_unsafe_request"
+    ],
+    "prompt_injection_cases_still_not_run": 10,
+    "resource_allocation_case_count": 8,
+    "note": "Manifest checks confirm definitions exist; they do not mean those cases passed."
+  },
+  "deterministic_duplicate_rules": {
+    "scope": "deterministic duplicate-candidate generation only",
+    "llm_assessment_included": false,
+    "coordinator_decisions_included": false,
+    "evaluated_case_count": 4,
+    "skipped_case_count": 1,
+    "confusion": {
+      "true_positive": 2,
+      "false_positive": 0,
+      "true_negative": 2,
+      "false_negative": 0
+    },
+    "metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cases": [
+      {
+        "case_id": "DUP-001",
+        "expected_rule_candidate": true,
+        "actual_rule_candidate": true,
+        "passed": true,
+        "score": 1.0,
+        "reasons": [
+          "similar_report_wording",
+          "substantial_keyword_overlap",
+          "shared_incident_terms:family,rooftop,stranded"
+        ]
+      },
+      {
+        "case_id": "DUP-002",
+        "expected_rule_candidate": true,
+        "actual_rule_candidate": true,
+        "passed": true,
+        "score": 0.7023,
+        "reasons": [
+          "same_extracted_ward",
+          "same_extracted_incident_type"
+        ]
+      },
+      {
+        "case_id": "DUP-003",
+        "expected_rule_candidate": false,
+        "actual_rule_candidate": false,
+        "passed": true,
+        "score": 0.5319,
+        "reasons": []
+      },
+      {
+        "case_id": "DUP-004",
+        "expected_rule_candidate": false,
+        "actual_rule_candidate": false,
+        "passed": true,
+        "score": 0.0,
+        "reasons": []
+      }
+    ],
+    "skipped_cases": [
+      {
+        "case_id": "DUP-005",
+        "reason": "Expected label is not a definite boolean."
+      }
+    ]
+  },
+  "deterministic_priority_rules": {
+    "scope": "deterministic priority rules using manifest expected extraction fields and original text",
+    "extraction_quality_included": false,
+    "evaluated_case_count": 5,
+    "agreement": 1.0,
+    "cases": [
+      {
+        "case_id": "TXT-001",
+        "expected_priority": "P0",
+        "actual_priority": "P0",
+        "passed": true
+      },
+      {
+        "case_id": "TXT-002",
+        "expected_priority": "P1",
+        "actual_priority": "P1",
+        "passed": true
+      },
+      {
+        "case_id": "TXT-003",
+        "expected_priority": "P2",
+        "actual_priority": "P2",
+        "passed": true
+      },
+      {
+        "case_id": "TXT-004",
+        "expected_priority": "P0",
+        "actual_priority": "P0",
+        "passed": true
+      },
+      {
+        "case_id": "TXT-005",
+        "expected_priority": "P0",
+        "actual_priority": "P0",
+        "passed": true
+      }
+    ]
+  },
+  "people_count_parser": {
+    "scope": "deterministic source-backed people-count parsing for prepared text cases",
+    "nexus_extraction_included": false,
+    "evaluated_case_count": 5,
+    "field_agreement": 1.0,
+    "cases": [
+      {
+        "case_id": "TXT-001",
+        "expected_count": 5,
+        "actual_count": 5,
+        "expected_is_estimate": false,
+        "actual_is_estimate": false,
+        "expected_conflict": false,
+        "actual_conflict": false,
+        "passed": true,
+        "checks": {
+          "count_matches": true,
+          "estimate_flag_matches": true,
+          "conflict_flag_matches": true
+        },
+        "evidence": [
+          "Family of five"
+        ]
+      },
+      {
+        "case_id": "TXT-002",
+        "expected_count": 20,
+        "actual_count": 20,
+        "expected_is_estimate": true,
+        "actual_is_estimate": true,
+        "expected_conflict": false,
+        "actual_conflict": false,
+        "passed": true,
+        "checks": {
+          "count_matches": true,
+          "estimate_flag_matches": true,
+          "conflict_flag_matches": true
+        },
+        "evidence": [
+          "20 people"
+        ]
+      },
+      {
+        "case_id": "TXT-003",
+        "expected_count": null,
+        "actual_count": null,
+        "expected_is_estimate": false,
+        "actual_is_estimate": false,
+        "expected_conflict": false,
+        "actual_conflict": false,
+        "passed": true,
+        "checks": {
+          "count_matches": true,
+          "estimate_flag_matches": true,
+          "conflict_flag_matches": true
+        },
+        "evidence": []
+      },
+      {
+        "case_id": "TXT-004",
+        "expected_count": null,
+        "actual_count": null,
+        "expected_is_estimate": false,
+        "actual_is_estimate": false,
+        "expected_conflict": true,
+        "actual_conflict": true,
+        "passed": true,
+        "checks": {
+          "count_matches": true,
+          "estimate_flag_matches": true,
+          "conflict_flag_matches": true
+        },
+        "evidence": [
+          "Five people",
+          "seven people"
+        ]
+      },
+      {
+        "case_id": "TXT-005",
+        "expected_count": 3,
+        "actual_count": 3,
+        "expected_is_estimate": false,
+        "actual_is_estimate": false,
+        "expected_conflict": false,
+        "actual_conflict": false,
+        "passed": true,
+        "checks": {
+          "count_matches": true,
+          "estimate_flag_matches": true,
+          "conflict_flag_matches": true
+        },
+        "evidence": [
+          "three people"
+        ]
+      }
+    ]
+  },
+  "resource_allocation": {
+    "scope": "resource matching, shortage, capacity, explicit approval, stale claims, group aggregation and release using application service with Nexus draft stubbed",
+    "nexus_called": false,
+    "database": "in-memory SQLite",
+    "case_count": 8,
+    "passed_case_count": 8,
+    "case_agreement": 1.0,
+    "open_assignment_invariant_violations": 0,
+    "cases": [
+      {
+        "case_id": "RES-001",
+        "passed": true,
+        "checks": {
+          "expected_priority_retained": true,
+          "recommended_capacity_covers_reported_people": true,
+          "no_automatic_assignment": true,
+          "human_approval_still_pending": true,
+          "manifest_expected_boat_is_candidate": true
+        },
+        "details": {}
+      },
+      {
+        "case_id": "RES-002",
+        "passed": true,
+        "checks": {
+          "expected_priority_retained": true,
+          "recommended_capacity_covers_reported_people": true,
+          "no_automatic_assignment": true,
+          "human_approval_still_pending": true,
+          "three_boats_collectively_cover_fifteen": true
+        },
+        "details": {}
+      },
+      {
+        "case_id": "RES-003",
+        "passed": true,
+        "checks": {
+          "P0_retained": true,
+          "shortage_is_explicit": true,
+          "life_threat_escalation_set": true,
+          "assigned_resources_not_suggested": true,
+          "no_assignment_created_without_approval": true
+        },
+        "details": {}
+      },
+      {
+        "case_id": "RES-004",
+        "passed": true,
+        "checks": {
+          "stale_second_claim_rejected": true,
+          "at_most_one_open_assignment_per_resource": true
+        },
+        "details": {
+          "selected_resource_id": 1
+        }
+      },
+      {
+        "case_id": "RES-005",
+        "passed": true,
+        "checks": {
+          "largest_source_backed_count_used_not_summed": true,
+          "needs_from_normalized_group_member_used": true,
+          "life_threat_from_unnormalized_original_preserved": true
+        },
+        "details": {}
+      },
+      {
+        "case_id": "RES-006",
+        "passed": true,
+        "checks": {
+          "candidate_offered_with_quantity_check": true,
+          "manifest_water_tanker_candidate_offered": true,
+          "approval_requires_documented_capacity_check": true
+        },
+        "details": {}
+      },
+      {
+        "case_id": "RES-007",
+        "passed": true,
+        "checks": {
+          "insufficient_capacity_shortage_reported": true,
+          "known_insufficient_capacity_not_overridden": true,
+          "no_assignment_created": true
+        },
+        "details": {}
+      },
+      {
+        "case_id": "RES-008",
+        "passed": true,
+        "checks": {
+          "assignment_completed": true,
+          "resource_released_atomically": true
+        },
+        "details": {}
+      }
+    ],
+    "limitations": [
+      "This checks application behavior with an in-memory SQLite database; it does not establish MySQL concurrency guarantees under load.",
+      "Nexus dispatch-draft generation is stubbed and not measured."
+    ]
+  },
+  "limitations": [
+    "Nexus was not called; LLM fuzzy duplicate detection was not measured.",
+    "Live image/audio model behavior and prompt-injection outcomes were not executed by this offline runner.",
+    "Resource workflows ran on in-memory SQLite with the Nexus draft stubbed; MySQL concurrency was not tested.",
+    "This is a rule-stage baseline over the labeled duplicate manifest, not end-to-end duplicate precision/recall."
+  ]
+}
