@@ -121,6 +121,20 @@ def _sanitize_people_affected(raw_object: dict[str, Any], raw_text: str) -> dict
     return raw_object
 
 
+def _normalize_incident_type_alias(raw_object: dict[str, Any]) -> dict[str, Any]:
+    """Normalize common equivalent labels without relaxing schema validation."""
+    value = raw_object.get("incident_type")
+    if isinstance(value, str):
+        normalized = " ".join(value.strip().casefold().replace("_", " ").replace("-", " ").split())
+        aliases = {
+            "flood": "flooding",
+            "flood emergency": "flooding",
+        }
+        if normalized in aliases:
+            raw_object["incident_type"] = aliases[normalized]
+    return raw_object
+
+
 def normalize_report_text(
     *, raw_text: str, report_id: int, source_type: str, source_description: str | None
 ) -> tuple[IncidentExtraction, dict[str, int]]:
@@ -158,6 +172,7 @@ def normalize_report_text(
 
     raw_object = _extract_json_object(content)
     raw_object = _sanitize_people_affected(raw_object, raw_text)
+    raw_object = _normalize_incident_type_alias(raw_object)
     try:
         extraction = IncidentExtraction.model_validate(raw_object)
     except ValidationError as exc:
